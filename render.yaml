@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: aqi-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && cd model && python model.py
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: MPLBACKEND
+        value: Agg
+
+  - type: web
+    name: aqi-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL
+        sync: false  # set to https://aqi-backend.onrender.com (your backend URL, no trailing /)
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

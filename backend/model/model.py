@@ -84,7 +84,7 @@ def split_data(df):
 
 def train_and_score(X_train, X_test, y_train, y_test):
     models = {
-        "Random Forest": RandomForestRegressor(n_estimators=500, random_state=42, n_jobs=-1),
+        "Random Forest": RandomForestRegressor(n_estimators=100, max_depth=20, random_state=42, n_jobs=-1),
         "Multiple Linear": make_pipeline(StandardScaler(), LinearRegression()),
         "Polynomial": make_pipeline(StandardScaler(), PolynomialFeatures(degree=2), LinearRegression()),
     }
